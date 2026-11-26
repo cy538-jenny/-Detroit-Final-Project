@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Racial Patterns and Housing Vacancy in Metro Detroit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f6f8;
+            color: #253040;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: clamp(26px, 4vw, 38px);
+            line-height: 1.25;
+            color: #18344e;
+        }
+
+        h2 {
+            color: #18344e;
+            font-size: 24px;
+        }
+
+        h3 {
+            font-size: 19px;
+        }
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+        }
+
+        figure {
+            margin: 20px 0;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        figcaption, .note {
+            font-size: 14px;
+            color: #526070;
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 720px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        th {
+            background: #edf2f6;
+        }
+
+        a {
+            color: #18588c;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .finding {
+            border-left: 4px solid #b9cddd;
+            padding-left: 16px;
+            margin: 22px 0;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 14px;
+            color: #526070;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 18px;
+            }
+
+            iframe {
+                height: 650px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main>
+
+    <header>
+        <h1>Racial Patterns and Housing Vacancy in Metro Detroit</h1>
+        <p>Chanhee Yu | Command-Line GIS | Fall 2026</p>
+        <p>Wayne, Oakland, and Macomb Counties, Michigan</p>
+    </header>
+
+    <section>
+        <h2>Project overview</h2>
+
+        <p>
+            This project examines Black population share and housing
+            vacancy across Metro Detroit. Using census tract data from
+            the 2024 American Community Survey (ACS) 5-year estimates,
+            I compare Detroit with the surrounding region.
+            The estimates cover 2020–2024.
+        </p>
+
+        <p>
+            My main questions are how the two measures vary across the
+            three counties, what differences appear across the Detroit
+            city boundary, and where higher Black population shares
+            overlap with higher housing vacancy rates.
+        </p>
+    </section>
+
+    <section>
+        <h2>Static maps</h2>
+
+        <h3>1. Black population share</h3>
+
+        <figure>
+            <img
+                src="map1_black_population_share.png?v=1795728589000000000"
+                alt="Blue choropleth map showing Black population share
+                across Wayne, Oakland, and Macomb Counties."
+            >
+
+            <figcaption>
+                Darker blue indicates a higher Black population share.
+                Black population refers to Black or African American
+                alone. The black outline marks the Detroit city boundary.
+            </figcaption>
+        </figure>
+
+        <h3>2. Housing vacancy rates</h3>
+
+        <figure>
+            <img
+                src="map2_housing_vacancy.png?v=1795728599000000000"
+                alt="Red choropleth map showing housing vacancy rates
+                across Wayne, Oakland, and Macomb Counties."
+                loading="lazy"
+            >
+
+            <figcaption>
+                Darker red indicates a higher housing vacancy rate.
+                Vacancy rate is the number of vacant housing units
+                divided by the total number of housing units.
+                Both maps use the same geographic extent.
+            </figcaption>
+        </figure>
+
+        <p class="note">
+            On both maps, hatching marks CVs of 40 or higher,
+            dots mark unavailable CVs, and gray marks missing estimates.
+        </p>
+    </section>
+
+    <section>
+        <h2>Comparison results</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Detroit-classified tracts</th>
+                        <th>Outside-Detroit tracts</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Total population</td>
+                        <td>638,635</td>
+                        <td>3,293,302</td>
+                    </tr>
+
+                    <tr>
+                        <td>Black population share</td>
+                        <td>75.31%</td>
+                        <td>13.61%</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total housing units</td>
+                        <td>329,393</td>
+                        <td>1,406,451</td>
+                    </tr>
+
+                    <tr>
+                        <td>Vacant housing units</td>
+                        <td>71,395</td>
+                        <td>74,730</td>
+                    </tr>
+
+                    <tr>
+                        <td>Housing vacancy rate</td>
+                        <td>21.67%</td>
+                        <td>5.31%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Key findings</h3>
+
+        <div class="finding">
+            <p>
+                <strong>
+                    First, Detroit and the surrounding areas differ
+                    greatly in population composition.
+                </strong>
+                Black residents make up 75.31% of the
+                population in Detroit-classified tracts, compared
+                with 13.61% in the surrounding areas.
+                This shows a concentration of Black residents
+                in the central city.
+            </p>
+        </div>
+
+        <div class="finding">
+            <p>
+                <strong>
+                    Second, housing vacancy is also more concentrated
+                    in Detroit.
+                </strong>
+                The vacancy rate in Detroit-classified tracts is
+                21.67%, approximately
+                4.1 times the rate of
+                5.31% in the surrounding areas.
+                This suggests a particular need for support to
+                maintain and reuse housing in the central city.
+            </p>
+        </div>
+
+        <div class="finding">
+            <p>
+                <strong>
+                    Third, racial patterns and housing problems
+                    should be examined together.
+                </strong>
+                The maps identify areas with both high Black
+                population shares and high vacancy rates.
+                These areas could be examined further to understand
+                the causes of housing abandonment and the support
+                residents need.
+            </p>
+        </div>
+
+        <p class="note">
+            These figures are calculated by aggregating census tracts
+            classified using representative points and may differ
+            from official city-level statistics. Group percentages
+            are calculated from summed counts. Group-level
+            uncertainty has not been calculated.
+        </p>
+    </section>
+
+    <section>
+        <h2>Explore the interactive map</h2>
+
+        <ul>
+            <li>
+                Use the layers icon in the upper-right corner to
+                turn indicator layers, boundaries, and place names
+                on or off.
+            </li>
+
+            <li>
+                Blue shows Black population share, and red shows
+                housing vacancy rates.
+            </li>
+
+            <li>
+                Use the opacity sliders in the lower-right corner
+                to adjust the transparency of each indicator layer.
+                Turn on both layers to explore their overlap.
+            </li>
+
+            <li>
+                Hover over a tract for a short summary. Click
+                for counts, percentages, margins of error,
+                CV values, and data-quality information.
+            </li>
+
+            <li>
+                Open “Map legend” in the upper-left corner
+                to view the color scales.
+            </li>
+        </ul>
+
+        <p class="note">
+            Overlapping colors depend on transparency and layer order.
+            Compare the layers separately and check the popup values
+            when interpreting the patterns.
+        </p>
+
+        <iframe
+            src="metro_detroit_interactive.html?v=1795728615000000000"
+            title="Interactive map of Black population share
+            and housing vacancy in Metro Detroit"
+            loading="lazy"
+        ></iframe>
+
+        <p>
+            <a
+                href="metro_detroit_interactive.html?v=1795728615000000000"
+                target="_blank"
+                rel="noopener"
+            >
+                Open the interactive map in a separate tab
+            </a>
+        </p>
+    </section>
+
+    <section>
+        <h2>Data and methods</h2>
+
+        <p>
+            The U.S. Census Bureau prepared all statistical and boundary
+            data. I accessed the 2024 ACS 5-year estimates through the
+            Census API and downloaded the 2024 TIGER/Line boundaries
+            as zipped shapefiles. The ACS data were received as
+            tabular records. Data were downloaded on 2026-11-26.
+        </p>
+
+        <p>
+            I selected census tracts in Wayne, Oakland, and Macomb
+            Counties and joined the ACS table to the tract boundaries
+            using GEOID. Black population share was calculated as
+            B02001_003E / B02001_001E × 100. Housing vacancy rate was
+            calculated as B25002_003E / B25002_001E × 100.
+        </p>
+
+        <p>
+            I created a representative point inside each tract
+            and used a spatial join with the Detroit city boundary
+            to classify tracts as inside or outside Detroit.
+            I then joined this classification back to the tract
+            polygons. County outlines were created by dissolving
+            tract polygons by county name.
+        </p>
+
+        <p>
+            Negative special values were treated as missing.
+            Percentages were calculated only where the denominator
+            was positive and both counts were valid.
+            I calculated approximate percentage margins of error
+            using the Census proportion formula, with the ratio
+            formula used when the expression under the square
+            root was negative.
+        </p>
+
+        <p>
+            Standard errors were calculated as MOE / 1.645.
+            CVs were calculated as standard error / estimate × 100.
+            A zero percentage has an undefined CV and is marked
+            as CV unavailable. The static maps show quality
+            categories through patterns and gray shading;
+            the interactive map reports them in tooltips and popups.
+        </p>
+
+        <h3>Sources</h3>
+
+        <ul>
+            <li>
+                U.S. Census Bureau. 2024 ACS 5-Year Estimates,
+                Table B02001 — Race.
+            </li>
+
+            <li>
+                U.S. Census Bureau. 2024 ACS 5-Year Estimates,
+                Table B25002 — Occupancy Status.
+            </li>
+
+            <li>
+                U.S. Census Bureau. 2024 TIGER/Line Shapefiles,
+                Michigan Census Tract and Place Boundaries.
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Limitations</h2>
+
+        <p>
+            ACS estimates have sampling uncertainty. Some tract-level
+            percentages have large CVs, particularly when the estimated
+            percentage is small. Housing vacancy includes several types
+            of vacant units, so a high vacancy rate alone does not
+            establish how many buildings are abandoned.
+        </p>
+
+        <p>
+            Tracts crossing the Detroit boundary are assigned entirely
+            to one group based on their representative points.
+            Population calculations use
+            266 Detroit-classified
+            tracts and
+            904 outside-Detroit
+            tracts. Housing calculations use
+            266 and
+            902 tracts,
+            respectively.
+        </p>
+
+        <p>
+            “Outside Detroit” includes all study-area tracts classified
+            outside the city, including areas in Hamtramck and Highland
+            Park. The maps show tract-level patterns. Additional research
+            would be needed to explain why the patterns formed.
+        </p>
+    </section>
+
+    <footer>
+        Created by Chanhee Yu | Command-Line GIS | Fall 2026
+    </footer>
+
+</main>
+</body>
+</html>
